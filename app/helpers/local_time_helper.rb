@@ -7,6 +7,7 @@ module LocalTimeHelper
 
     options[:data] ||= {}
     options[:data].merge! local: :time, format: format12, format24: format24
+    options[:datetime] ||= time.iso8601(3) if milliseconds_format?(format12, format24)
 
     time_tag time, time.strftime(format12), options
   end
@@ -52,6 +53,10 @@ module LocalTimeHelper
       else
         [ {}, options ]
       end
+    end
+
+    def milliseconds_format?(*formats)
+      formats.compact.any? { |format| format.match?(/%-?L/) }
     end
 
     def find_12h_and_24h_formats(format12, prefer: :time)

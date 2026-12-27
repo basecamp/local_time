@@ -104,6 +104,20 @@ class LocalTimeHelperTest < TestCase
     assert_dom_equal expected, local_time(@time, format: "%b %e", style: "display:none")
   end
 
+  def test_local_time_with_milliseconds_keeps_them_in_datetime
+    time = @time.change(usec: 7_000)
+
+    [ [ "%S.%L", "00.007" ], [ "%-L", "007" ] ].each do |format, content|
+      expected = %Q(<time data-format="#{format}" data-local="time" datetime="2013-11-21T06:00:00.007Z">#{content}</time>)
+      assert_dom_equal expected, local_time(time, format: format)
+    end
+  end
+
+  def test_local_time_without_milliseconds_leaves_them_out_of_datetime
+    expected = %Q(<time data-format="%S" data-local="time" datetime="#{@time_js}">00</time>)
+    assert_dom_equal expected, local_time(@time.change(usec: 7_000), format: "%S")
+  end
+
   def test_local_time_with_ruby_ambiguous_format
     expected = %Q(<time data-format="%Y-%m-%d %H:%M:%S" data-local="time" datetime="#{@time_js}">2013-11-21 06:00:00</time>)
     assert_dom_equal expected, local_time(@time, format: :ruby_ambiguous_format)

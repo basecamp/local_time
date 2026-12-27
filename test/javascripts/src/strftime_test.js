@@ -50,9 +50,9 @@ function stubDateToString(stubImplementation, callback) {
 }
 
 testGroup("strftime", () => {
-  test("milliseconds with and without padding", () => {
+  test("milliseconds always have three digits, as in Ruby", () => {
     const time = new Date("2023-01-02T03:04:05.007Z")
-    assert.equal(LocalTime.strftime(time, "%L %-L"), "007 7")
+    assert.equal(LocalTime.strftime(time, "%L %-L"), "007 007")
   })
 
   for (let day = 0; day <= 30; day += 6) {
