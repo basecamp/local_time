@@ -50,6 +50,11 @@ function stubDateToString(stubImplementation, callback) {
 }
 
 testGroup("strftime", () => {
+  test("milliseconds with and without padding", () => {
+    const time = new Date("2023-01-02T03:04:05.007Z")
+    assert.equal(LocalTime.strftime(time, "%L %-L"), "007 7")
+  })
+
   for (let day = 0; day <= 30; day += 6) {
     for (let hour = 0; hour <= 24; hour += 6) {
       for (const format in momentMap) {
